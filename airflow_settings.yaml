@@ -1,0 +1,19 @@
+# Airflow local settings for development
+# These settings are only used in local development with 'astro dev start'
+
+# Connections
+connections:
+  - conn_id: mysql_default
+    conn_type: mysql
+    conn_host: mysql  # Docker service name
+    conn_port: 3306
+    conn_login: airflow_user
+    conn_password: airflow_password
+    conn_schema: polygon_etl
+
+# Variables
+variables:
+  - variable_name: polygon_api_key
+    variable_value: TqmAzIOSPcyFt9saxJVRArYJOHMQOQfq  # Replace with your actual Polygon.io API key
+  - variable_name: stock_tickers
+    variable_value: "AAPL,GOOGL,MSFT,TSLA,AMZN"  # Customize your stock tickers

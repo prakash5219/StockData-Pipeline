@@ -1,0 +1,39 @@
+services:
+  # Override Airflow's Postgres to use a different port
+  postgres:
+    ports:
+      - "5433:5432"  # Use port 5433 instead of 5432
+
+  # Add MySQL database service
+  mysql:
+    image: mysql:8.0
+    container_name: polygon_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: polygon_etl
+      MYSQL_USER: airflow_user
+      MYSQL_PASSWORD: airflow_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./sql_init:/docker-entrypoint-initdb.d
+    command: --default-authentication-plugin=mysql_native_password
+
+  # Optional: phpMyAdmin for database management
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: polygon_phpmyadmin
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: airflow_user
+      PMA_PASSWORD: airflow_password
+      MYSQL_ROOT_PASSWORD: rootpassword
+    ports:
+      - "8082:80"
+    depends_on:
+      - mysql
+
+volumes:
+  mysql_data:
+
